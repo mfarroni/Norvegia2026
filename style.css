@@ -111,3 +111,25 @@ footer {
   header h1 { font-size: 1.6rem; }
   nav a { display: inline-block; margin: .2rem .4rem; }
 }
+
+/* Mappe */
+.mappa {
+  height: 460px;
+  border-radius: 12px;
+  border: 1px solid var(--bordo);
+  margin: 1rem 0 .4rem;
+}
+.didascalia { font-size: .85rem; color: var(--grigio); margin-top: 0; }
+.pin span {
+  display: inline-block;
+  transform: translate(-50%, -50%);
+  background: var(--blu);
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font: 700 13px system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0,0,0,.35);
+}
+@media (max-width: 600px) { .mappa { height: 340px; } }
