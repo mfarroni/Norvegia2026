@@ -133,3 +133,11 @@ footer {
   box-shadow: 0 1px 4px rgba(0,0,0,.35);
 }
 @media (max-width: 600px) { .mappa { height: 340px; } }
+
+.bandiera {
+  vertical-align: -0.12em;
+  margin-right: .35rem;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.5);
+}
+@media (max-width: 600px) { .bandiera { width: 34px; height: 25px; } }
