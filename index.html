@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Norvegia luglio 2027 — fiordi e Capo Nord</title>
   <meta name="description" content="Progetto di viaggio itinerante in Norvegia, luglio 2027: due opzioni (7 giorni fiordi, 10 giorni Capo Nord), itinerari e costi.">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -84,6 +85,8 @@
 <section id="itinerario-a">
   <h2>Opzione A · 7 giorni "Fiordi dell'Ovest"</h2>
   <p>Anello in auto da Oslo Gardermoen. Massimo 330 km di guida al giorno.</p>
+  <div id="mappa-a" class="mappa" role="img" aria-label="Mappa dell'itinerario di 7 giorni tra i fiordi dell'ovest"></div>
+  <p class="didascalia">I numeri sono i giorni in cui arrivate in ogni tappa. Il tracciato rosso è indicativo: tocca un segnaposto per i dettagli.</p>
   <div class="tabella">
     <table>
       <thead><tr><th>Giorno</th><th>Tratta</th><th class="num">km</th><th>Cosa fare</th><th>Notte</th></tr></thead>
@@ -104,6 +107,8 @@
 <section id="itinerario-c">
   <h2>Opzione C · 10 giorni "Artico e Capo Nord"</h2>
   <p>Anello in auto da Tromsø. Massimo 294 km di guida al giorno. A luglio il sole non tramonta.</p>
+  <div id="mappa-c" class="mappa" role="img" aria-label="Mappa dell'itinerario di 10 giorni da Tromsø a Capo Nord"></div>
+  <p class="didascalia">I numeri sono i giorni in cui arrivate in ogni tappa. Il tracciato rosso è indicativo: tocca un segnaposto per i dettagli.</p>
   <div class="tabella">
     <table>
       <thead><tr><th>Giorno</th><th>Tratta</th><th class="num">km</th><th>Cosa fare</th><th>Notte</th></tr></thead>
@@ -169,6 +174,9 @@
 <footer>
   Progetto di viaggio in Norvegia · luglio 2027 · prezzi indicativi rilevati il 21/12/2026, da riverificare prima di prenotare.
 </footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="mappe.js"></script>
 
 </body>
 </html>
