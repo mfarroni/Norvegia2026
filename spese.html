@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spese reali — Norvegia luglio 2027</title>
+  <meta name="description" content="Registro delle spese reali del viaggio in Norvegia e confronto con la stima.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1><svg class="bandiera" viewBox="0 0 22 16" width="44" height="32" role="img" aria-label="Bandiera della Norvegia"><rect width="22" height="16" fill="#BA0C2F"/><path d="M6 0h4v16H6zM0 6h22v4H0z" fill="#fff"/><path d="M7 0h2v16H7zM0 7h22v2H0z" fill="#00205B"/></svg> Spese reali del viaggio</h1>
+  <p>Registra quanto paghi davvero e confrontalo con la stima · totali per 4 persone</p>
+</header>
+
+<nav>
+  <a href="index.html">← Il viaggio</a>
+  <a href="#scelta">Opzione</a>
+  <a href="#nuova" data-dopo-scelta hidden>Nuova spesa</a>
+  <a href="#elenco" data-dopo-scelta hidden>Elenco</a>
+  <a href="#riepilogo" data-dopo-scelta hidden>Riepilogo</a>
+  <a href="#dati">Copia dei dati</a>
+</nav>
+
+<main>
+
+<noscript><p class="nota attenzione">Per usare questa pagina serve JavaScript.</p></noscript>
+<p id="errore" class="nota attenzione" role="alert" hidden></p>
+
+<section id="scelta">
+  <h2>1. Quale viaggio fate?</h2>
+  <p id="invito-scelta">Scegli l'opzione per iniziare a inserire le spese.</p>
+  <fieldset class="cards scelta">
+    <legend class="nascosto">Opzione di viaggio</legend>
+    <label class="card">
+      <input type="radio" name="opzione" value="A">
+      <strong>A · 7 giorni "Fiordi dell'Ovest"</strong>
+      <span>da Oslo, 3–10 luglio 2027</span>
+    </label>
+    <label class="card">
+      <input type="radio" name="opzione" value="C">
+      <strong>C · 10 giorni "Artico e Capo Nord"</strong>
+      <span>da Tromsø, 3–12 luglio 2027</span>
+    </label>
+  </fieldset>
+
+  <div id="altra-opzione" class="nota attenzione" hidden>
+    <p id="altra-opzione-testo"></p>
+    <button type="button" id="sposta-spese"></button>
+  </div>
+
+  <div class="campi" data-dopo-scelta hidden>
+    <label>Stima di riferimento
+      <select id="livello">
+        <option value="economico">Economica</option>
+        <option value="consigliato">Consigliata</option>
+      </select>
+    </label>
+    <label>Cambio: corone (NOK) per 1 €
+      <input id="tasso" type="text" inputmode="decimal" autocomplete="off" aria-describedby="tasso-aiuto">
+    </label>
+  </div>
+  <p id="tasso-aiuto" class="didascalia" data-dopo-scelta hidden>Se cambi il cambio, tutte le spese in corone vengono riconvertite. Se conosci l'addebito esatto della carta, inserisci la spesa direttamente in euro.</p>
+</section>
+
+<section id="nuova" data-dopo-scelta hidden>
+  <h2 id="titolo-modulo">2. Nuova spesa</h2>
+  <form id="modulo-spesa" novalidate>
+    <div class="campi">
+      <label>Data <input id="data" type="date" required></label>
+      <label>Categoria <select id="categoria" required></select></label>
+      <label class="largo">Descrizione <input id="descrizione" type="text" maxlength="120" placeholder="es. Spesa al supermercato Kiwi, Lom" autocomplete="off"></label>
+      <label>Importo <input id="importo" type="text" inputmode="decimal" autocomplete="off" required aria-describedby="anteprima"></label>
+      <label>Valuta
+        <select id="valuta">
+          <option value="NOK">NOK (corone)</option>
+          <option value="EUR">EUR (euro)</option>
+        </select>
+      </label>
+    </div>
+    <p id="anteprima" class="didascalia" aria-live="polite"></p>
+    <button type="submit" class="principale" id="salva-spesa">Aggiungi spesa</button>
+    <button type="button" id="annulla-modifica" hidden>Annulla modifica</button>
+  </form>
+
+  <details>
+    <summary>Aggiungi o elimina una categoria</summary>
+    <form id="modulo-categoria" novalidate>
+      <div class="campi">
+        <label>Nome <input id="nome-categoria" type="text" maxlength="40" placeholder="es. Souvenir" autocomplete="off" required></label>
+        <label>Stima in € (facoltativa) <input id="stima-categoria" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+      </div>
+      <button type="submit">Aggiungi categoria</button>
+    </form>
+    <ul id="categorie-aggiunte" class="elenco-categorie"></ul>
+  </details>
+</section>
+
+<section id="elenco" data-dopo-scelta hidden>
+  <h2>3. Spese inserite</h2>
+  <p id="elenco-vuoto">Ancora nessuna spesa.</p>
+  <div class="tabella" id="elenco-tabella" hidden>
+    <table>
+      <thead><tr><th>Data</th><th>Categoria</th><th>Descrizione</th><th class="num">NOK</th><th class="num">EUR</th><th><span class="nascosto">Azioni</span></th></tr></thead>
+      <tbody id="righe-spese"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="riepilogo" data-dopo-scelta hidden>
+  <h2>4. Riepilogo: stima e consuntivo</h2>
+  <p id="esito" class="nota" aria-live="polite"></p>
+  <div class="tabella">
+    <table>
+      <thead><tr><th>Categoria</th><th class="num">Stima €</th><th class="num">Reale €</th><th class="num">Differenza €</th><th class="num">Differenza %</th><th class="num">Reale NOK</th></tr></thead>
+      <tbody id="righe-riepilogo"></tbody>
+    </table>
+  </div>
+  <p class="didascalia">Differenza = reale meno stima: con il segno + avete speso più del previsto. La stima comprende anche il cibo (€ 35 a persona al giorno).</p>
+</section>
+
+<section id="dati">
+  <h2>Copia dei dati</h2>
+  <p>Le spese restano solo in questo browser. Esporta ogni tanto una copia, e usala per passare i dati a un altro telefono o computer.</p>
+  <button type="button" id="esporta">Esporta (JSON)</button>
+  <button type="button" id="importa">Importa (JSON)</button>
+  <input type="file" id="file-importa" accept="application/json,.json" hidden>
+</section>
+
+</main>
+
+<div id="avviso" class="avviso" role="status" hidden>
+  <span id="avviso-testo"></span>
+  <button type="button" id="avviso-annulla">Annulla</button>
+</div>
+
+<footer>
+  Progetto di viaggio in Norvegia · luglio 2027 · stime rilevate il 21/12/2026.
+</footer>
+
+<script src="spese-calcoli.js"></script>
+<script src="spese.js"></script>
+
+</body>
+</html>
